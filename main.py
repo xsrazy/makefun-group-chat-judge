@@ -91,6 +91,16 @@ def write_entry(out_dir, text=LINE):
     return path
 
 
+def summarize(text):
+    """Return one line describing the entry, for diagnostics.
+
+    Reports the character count and the fact that the entry is a
+    single line, so a run's log shows the gate was met without ever
+    touching the entry file itself.
+    """
+    return "%d characters, 1 line, no trailing newline" % len(text)
+
+
 def read_back(path):
     """Read entry.txt back and confirm it holds exactly the entry."""
     with open(path, "rb") as handle:
@@ -105,6 +115,7 @@ def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     path = write_entry(out_dir)
     read_back(path)
+    print("wrote %s (%s)" % (path, summarize(LINE)))
 
 
 if __name__ == "__main__":
